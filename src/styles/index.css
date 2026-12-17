@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ngf-blue: #586BB0;
+  --color-ngf-blue-dark: #435494;
+  --color-ngf-blue-tint: #EEF0F7;
+  --color-ngf-red: #CE272C;
+  --color-ngf-red-tint: #FBEAEA;
+  --color-ngf-ivory: #F4F1E9;
+  --color-ngf-linen: #FAF8F3;
+  --color-ngf-green: #243A35;
+  --color-ngf-green-deep: #1B2D29;
+  --color-ngf-green-muted: #465853;
+  --color-ngf-sage: #E6E9E1;
+  --color-ngf-border: #DDD7CB;
+
+  --font-display: "Plus Jakarta Sans", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ngf-ivory);
+    color: var(--color-ngf-green);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Accessible visible focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--color-ngf-blue);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Subtle archival dot/grid texture for editorial surfaces */
+.bg-editorial-grid {
+  background-image: radial-gradient(rgba(36, 58, 53, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
